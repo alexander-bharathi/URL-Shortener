@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require('express');
 const { createClient } = require('@supabase/supabase-js');
 const crypto = require('crypto');
+const cors = require('cors');
 
 // Alphabet excluding visually similar characters (0, O, I, l)
 const ALPHABET = '123456789abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ';
@@ -16,6 +17,7 @@ function generateShortCode(length = 6) {
 }
 
 const app = express();
+app.use(cors());
 const port = process.env.PORT || 3000;
 const domainName = process.env.DOMAIN_NAME || `http://localhost:${port}`;
 
